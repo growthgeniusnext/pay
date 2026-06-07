@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GarantiePay - Tiers de Confiance Côte d'Ivoire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 antialiased text-slate-900">
+
+    <nav class="bg-white border-b border-slate-100 sticky top-0 z-50 py-4 shadow-sm">
+        <div class="max-w-md mx-auto px-4 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-gradient-to-tr from-indigo-600 to-violet-500 text-white p-2 rounded-xl shadow-md shadow-indigo-100 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">GarantiePay</span>
+                    <span class="block text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Tiers de confiance</span>
+                </div>
+            </div>
+            <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-md border border-emerald-100">Abidjan 🇨🇮</span>
+        </div>
+    </nav>
+
+    <main class="max-w-md mx-auto p-4 space-y-5">
+
+        <section id="vendeur-section" class="bg-white p-6 rounded-2xl shadow-xl shadow-slate-100 border border-slate-100">
+            <h2 class="text-base font-bold text-slate-800 mb-5 flex items-center gap-2">
+                <span class="p-2 bg-indigo-50 text-indigo-600 rounded-xl text-xs font-bold">🏬</span> Tableau de bord Vendeur
+            </h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Nom de votre page / boutique</label>
+                    <input type="text" id="shopName" placeholder="Ex: Chic Boutique Abidjan" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:bg-white transition text-sm font-medium">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Prix Article (FCFA)</label>
+                        <input type="number" id="amount" placeholder="15000" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:bg-white transition text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Livraison (FCFA)</label>
+                        <input type="number" id="delivery" placeholder="2000" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:bg-white transition text-sm font-semibold">
+                    </div>
+                </div>
+                <button onclick="creerLien()" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold p-3.5 rounded-xl transition-all shadow-md shadow-indigo-100 cursor-pointer text-sm">
+                    Générer le lien de paiement sécurisé
+                </button>
+                
+                <div id="linkResult" class="hidden mt-4 p-4 bg-emerald-50/60 border border-emerald-100 rounded-xl">
+                    <p class="text-xs text-emerald-800 font-bold mb-2 flex items-center gap-1.5">✅ Lien créé ! Envoyez-le à votre client :</p>
+                    <input type="text" id="generatedUrl" readonly class="w-full p-2.5 bg-white border border-emerald-200 rounded-lg text-xs text-indigo-600 font-mono mb-2 focus:outline-none">
+                    <button onclick="copierLien()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs p-2.5 rounded-lg font-bold transition cursor-pointer">Copier le lien WhatsApp</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="client-section" class="hidden bg-white p-6 rounded-2xl shadow-xl shadow-slate-100 border border-slate-100">
+            <h2 class="text-base font-bold text-slate-800 mb-1 flex items-center gap-2">
+                <span class="p-2 bg-amber-50 text-amber-600 rounded-xl text-xs">🛡️</span> Facture Sécurisée
+            </h2>
+            <p class="text-[11px] text-slate-400 font-medium mb-5">Votre argent reste bloqué en sécurité jusqu'à vérification du colis.</p>
+            
+            <div class="bg-slate-50/80 p-4 rounded-xl mb-5 space-y-2.5 text-xs border border-slate-100">
+                <div class="flex justify-between"><span class="text-slate-400 font-medium">Vendeur certifié :</span> <span id="viewShop" class="font-bold text-slate-700"></span></div>
+                <div class="flex justify-between"><span class="text-slate-400 font-medium">Montant marchandises :</span> <span id="viewAmount" class="font-bold text-slate-700"></span></div>
+                <div class="flex justify-between"><span class="text-slate-400 font-medium">Frais d'expédition :</span> <span id="viewDelivery" class="font-bold text-slate-700"></span></div>
+                <hr class="border-slate-200/60 my-1">
+                <div class="flex justify-between text-sm font-extrabold text-indigo-600"><span>Total Garanti :</span> <span id="viewTotal"></span> FCFA</div>
+            </div>
+
+            <div id="payment-actions" class="space-y-3">
+                <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Sélectionnez votre Mobile Money</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="simulerPaiement()" class="p-3 bg-blue-50 border border-blue-100 rounded-xl text-center text-xs font-extrabold hover:bg-blue-100 text-blue-700 transition cursor-pointer">WAVE</button>
+                    <button onclick="simulerPaiement()" class="p-3 bg-orange-50 border border-orange-100 rounded-xl text-center text-xs font-extrabold hover:bg-orange-100 text-orange-700 transition cursor-pointer">ORANGE</button>
+                    <button onclick="simulerPaiement()" class="p-3 bg-yellow-50 border border-yellow-100 rounded-xl text-center text-xs font-extrabold hover:bg-yellow-100 text-yellow-600 transition cursor-pointer">MTN</button>
+                </div>
+            </div>
+
+            <div id="paymentSuccess" class="hidden mt-4 p-5 bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-xl text-center shadow-inner">
+                <p class="text-xs text-indigo-800 font-bold mb-1 flex items-center justify-center gap-1">🔒 Argent sécurisé avec succès</p>
+                <p class="text-3xl font-black tracking-widest text-indigo-600 my-3" id="clientOtpCode">0000</p>
+                <p class="text-[11px] text-slate-500 font-medium leading-relaxed">Voici votre code secret. <br><strong class="text-rose-500 font-bold">Ne le donnez au livreur</strong> qu'une fois le colis reçu et vérifié.</p>
+            </div>
+        </section>
+
+        <section id="livreur-section" class="hidden bg-white p-6 rounded-2xl shadow-xl shadow-slate-100 border border-slate-100">
+            <h2 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span class="p-2 bg-emerald-50 text-emerald-600 rounded-xl text-xs">🏍️</span> Validation Livreur
+            </h2>
+            <div class="space-y-4">
+                <p class="text-xs text-slate-400 font-medium leading-relaxed">Entrez le code secret dicté par le client pour finaliser la livraison et déclencher le paiement immédiat du vendeur.</p>
+                <div>
+                    <input type="number" id="inputOtp" placeholder="Code à 4 chiffres" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-center text-2xl font-extrabold tracking-widest focus:outline-none focus:border-emerald-500 focus:bg-white transition">
+                </div>
+                <button onclick="validerLivraison()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold p-3.5 rounded-xl transition shadow-md shadow-emerald-100 cursor-pointer text-sm">
+                    Confirmer la livraison
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // CONFIGURATION DE TES CONFIGURATIONS SUPABASE INTÉGRÉES
+        const SUPABASE_URL = "https://liwzdfqrbawxnfhfhfgt.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_n0ryM0u62W2CimogVjxd7Q_Sh18_F6C";
+        
+        // Initialisation du client Supabase
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Récupération des paramètres dans l'URL (ex: ?id=XT62A)
+        const urlParams = new URLSearchParams(window.location.search);
+        const transactionId = urlParams.get('id');
+
+        // Si un ID est présent, on bascule sur la vue Client
+        if (transactionId) {
+            document.getElementById('vendeur-section').classList.add('hidden');
+            document.getElementById('client-section').classList.remove('hidden');
+            chargerDonneesTransaction(transactionId);
+        }
+
+        // Fonction pour créer un lien côté Vendeur
+        async function creerLien() {
+            const shopName = document.getElementById('shopName').value;
+            const amount = parseInt(document.getElementById('amount').value);
+            const delivery = parseInt(document.getElementById('delivery').value);
+
+            if (!shopName || !amount || !delivery) {
+                alert("Veuillez remplir toutes les cases s'il vous plaît !");
+                return;
+            }
+
+            // Génération d'un ID court unique (Ex: AX84Z) et un code OTP à 4 chiffres
+            const newTxId = Math.random().toString(36).substring(2, 7).toUpperCase();
+            const otpCode = Math.floor(1000 + Math.random() * 9000).toString(); 
+
+            // Insertion dans la table Supabase
+            const { data, error } = await supabase
+                .from('transactions')
+                .insert([
+                    { 
+                        id: newTxId, 
+                        shop_name: shopName, 
+                        amount: amount, 
+                        delivery: delivery, 
+                        total: amount + delivery, 
+                        otp: otpCode, 
+                        status: "EN_ATTENTE" 
+                    }
+                ]);
+
+            if (error) {
+                alert("Erreur Supabase : Vérifie que ta table 'transactions' existe et que tes règles de sécurité (RLS) autorisent l'insertion.");
+                console.error(error);
+            } else {
+                const currentUrl = window.location.href.split('?')[0];
+                const finalUrl = `${currentUrl}?id=${newTxId}`;
+                document.getElementById('generatedUrl').value = finalUrl;
+                document.getElementById('linkResult').classList.remove('hidden');
+            }
+        }
+
+        function copierLien() {
+            const copyText = document.getElementById('generatedUrl');
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value);
+            alert("Lien copié avec succès ! Envoyez-le maintenant sur WhatsApp.");
+        }
+
+        // Fonction pour récupérer les données côté Client
+        async function chargerDonneesTransaction(id) {
+            const { data, error } = await supabase
+                .from('transactions')
+                .select('*')
+                .eq('id', id)
+                .single();
+
+            if (error || !data) {
+                alert("Cette transaction n'existe pas ou a été supprimée.");
+                return;
+            }
+
+            document.getElementById('viewShop').innerText = data.shop_name;
+            document.getElementById('viewAmount').innerText = data.amount.toLocaleString() + " FCFA";
+            document.getElementById('viewDelivery').innerText = data.delivery.toLocaleString() + " FCFA";
+            document.getElementById('viewTotal').innerText = data.total.toLocaleString();
+
+            if (data.status === "PAYE") {
+                afficherSuccesPaiement(data.otp);
+            } else if (data.status === "LIVRE") {
+                document.getElementById('client-section').innerHTML = "<div class='text-center text-emerald-600 font-bold p-6 border border-emerald-100 bg-emerald-50 rounded-xl text-sm'>✅ Colis livré ! L'argent a été envoyé au vendeur.</div>";
+            }
+        }
+
+        // Simulation du paiement Mobile Money par le client
+        async function simulerPaiement() {
+            const { data, error } = await supabase
+                .from('transactions')
+                .update({ status: "PAYE" })
+                .eq('id', transactionId)
+                .select()
+                .single();
+
+            if (!error && data) {
+                afficherSuccesPaiement(data.otp);
+            } else {
+                alert("Erreur lors de la mise à jour du paiement.");
+            }
+        }
+
+        function afficherSuccesPaiement(otp) {
+            document.getElementById('payment-actions').classList.add('hidden');
+            document.getElementById('paymentSuccess').classList.remove('hidden');
+            document.getElementById('clientOtpCode').innerText = otp;
+            document.getElementById('livreur-section').classList.remove('hidden');
+        }
+
+        // Validation finale par le livreur
+        async function validerLivraison() {
+            const inputOtp = document.getElementById('inputOtp').value.trim();
+
+            const { data, error } = await supabase
+                .from('transactions')
+                .select('*')
+                .eq('id', transactionId)
+                .single();
+
+            if (data && inputOtp === data.otp.toString()) {
+                const { error: updateError } = await supabase
+                    .from('transactions')
+                    .update({ status: "LIVRE" })
+                    .eq('id', transactionId);
+
+                if (!updateError) {
+                    alert("🎯 Code valide ! Transfert de " + data.amount.toLocaleString() + " FCFA vers le vendeur activé.");
+                    location.reload();
+                }
+            } else {
+                alert("❌ Code incorrect. Vérifiez avec le client.");
+            }
+        }
+    </script>
+</body>
+</html>
